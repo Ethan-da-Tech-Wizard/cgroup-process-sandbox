@@ -184,7 +184,7 @@ if [ "${ETHAN_THERMAL_WAIT:-120}" != "0" ] && command -v nvidia-smi >/dev/null 2
   # Enter thermal polling loop
   while :; do
     # Query GPU temperature in Celsius, stripping all non-digits, with a 3-second timeout
-    gt="$(timeout 3 nvidia-smi --query-gpu=temperature.gpu --format=csv,noheader,nounits 2>/dev/null | head -n1 | tr -dc '0-9')"
+    gt="$(timeout 3 nvidia-smi --query-gpu=temperature.gpu --format=csv,noheader,nounits 2>/dev/null | head -n1 | cut -d. -f1 | tr -dc '0-9')"
     # Break immediately if temperature is unknown or below configured gate (default 88°C)
     { [ -z "$gt" ] || [ "$gt" -lt "${ETHAN_THERMAL_GATE:-88}" ]; } && break
     # Break if thermal wait budget (default 120s) has expired, logging fail-open warning
