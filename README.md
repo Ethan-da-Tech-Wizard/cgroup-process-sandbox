@@ -1,6 +1,31 @@
 # Cgroup Process Sandbox
 
-A Linux shell wrapper for running a command with optional namespace isolation and resource controls. It combines `unshare` with a systemd user scope when the relevant host facilities are available.
+[![CI](https://github.com/Ethan-da-Tech-Wizard/cgroup-process-sandbox/actions/workflows/ci.yml/badge.svg)](https://github.com/Ethan-da-Tech-Wizard/cgroup-process-sandbox/actions/workflows/ci.yml)
+[![License](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](LICENSE)
+![Platform](https://img.shields.io/badge/Platform-Linux_%7C_cgroup_v2_%2B_unshare-informational)
+![Dependencies](https://img.shields.io/badge/Dependencies-Zero_Dependencies_%7C_Bash_%2B_Stdlib-brightgreen)
+
+A lightweight Linux shell wrapper for running commands inside rootless namespace isolation (`unshare`) and `cgroup v2` resource caps (`systemd-run`), keeping runaway workloads from locking up your machine.
+
+## Why Use This? (Plain English)
+
+- **Stops freezes before they happen:** Keeps runaway builds, test suites, scripts, or AI agents from eating all your RAM and locking up your Linux desktop.
+- **No Docker or root daemon required:** Runs with zero external dependencies using built-in Linux kernel features (`cgroup v2`, `unshare`, and `systemd-run`).
+- **Safe by default:** Caps RAM (with swap disabled to prevent disk thrashing) and CPU while isolating PIDs and network namespaces so misbehaving child processes are cleanly reaped and cannot signal your desktop session.
+
+## 30-Second Quickstart
+
+```sh
+# Run any command with default cgroup v2 caps (3G RAM, 0 swap, 400% CPU) and namespace isolation
+bash scripts/ethan_capped_run.sh python3 -c "print('sandboxed')"
+
+# Override the memory cap for a heavier build or test run
+ETHAN_CAP=1G bash scripts/ethan_capped_run.sh make -j4
+
+# Or use the convenience launcher (runs commands or the test suite)
+./launch.sh python3 -c "print('sandboxed')"
+./launch.sh --test
+```
 
 ## How it works
 
@@ -17,7 +42,7 @@ Read [the wrapper](scripts/ethan_capped_run.sh) and [the test file](scripts/test
 bash scripts/ethan_capped_run.sh <command> [arguments...]
 ```
 
-The script refers to `ethan_mac_capped_run.py` on macOS, but that file is not present in this repository's `scripts/` directory. The macOS path is therefore not established by this repository alone.
+Platform support: Linux only (macOS is not yet supported).
 
 ## Limitations
 
@@ -40,19 +65,6 @@ The test suite validates cgroup memory limits, namespace PID 1 process reaping, 
 <p align="center">
   <img src="docs/assets/cgroup_enforcement_telemetry.svg" alt="Cgroup Memory Cap Breach & Containment" width="860">
 </p>
-
-```text
-┌────────────────────────────────────────────────────────────────────────────┐
-│ $ bash scripts/ethan_capped_run.sh python3 -c "print('sandboxed')"         │
-│ [CGROUP-SANDBOX] Initializing Linux namespace & systemd user scope         │
-│ [*] Resource Limits: Memory=300M, Swap=0M, CPUQuota=100%                   │
-│ [*] Namespace Isolation: PID=private, Net=unshared, User=mapped            │
-│ -------------------------------------------------------------------------- │
-│ sandboxed                                                                  │
-│ ══════════════════════════════════════════════════════════════════════════ │
-│ [STATUS] Process exited cleanly | Reaped orphaned tasks | Resources freed │
-└────────────────────────────────────────────────────────────────────────────┘
-```
 
 ## Engineering Standards & Magi Bible
 
