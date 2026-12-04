@@ -29,6 +29,12 @@ ETHAN_CAP=1G bash scripts/ethan_capped_run.sh make -j4
 ./launch.sh --test
 ```
 
+## Live Execution Proof (Real Run)
+
+Real Linux `cgroup v2` + `unshare` execution showing PID namespace isolation (`PID 3`, ephemeral `HOME`), hard OOM containment (`ETHAN_CAP=64M` killing a 200 MB allocation with exit code `137`), and the full `14/14` unit test suite passing:
+
+![Real live terminal run of cgroup-process-sandbox](assets/live-run-screenshot.png)
+
 ## How it works
 
 - By default, the wrapper checks whether user, PID and network namespaces are available; it refuses that mode if the check fails.
