@@ -1,3 +1,5 @@
+![cgroup-process-sandbox](assets/hero-banner.svg)
+
 # Cgroup Process Sandbox
 
 [![CI](https://github.com/Ethan-da-Tech-Wizard/cgroup-process-sandbox/actions/workflows/ci.yml/badge.svg)](https://github.com/Ethan-da-Tech-Wizard/cgroup-process-sandbox/actions/workflows/ci.yml)

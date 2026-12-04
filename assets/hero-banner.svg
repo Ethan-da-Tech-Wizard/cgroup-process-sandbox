@@ -1,0 +1,104 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 280" width="1200" height="280" role="img" aria-label="cgroup-process-sandbox: Zero-Dependency Linux cgroup v2 and Namespace Process Jail">
+  <defs>
+    <linearGradient id="bg-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0b1020"/>
+      <stop offset="55%" stop-color="#0e1424"/>
+      <stop offset="100%" stop-color="#111827"/>
+    </linearGradient>
+    <linearGradient id="border-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#10b981" stop-opacity="0.9"/>
+      <stop offset="50%" stop-color="#06b6d4" stop-opacity="0.65"/>
+      <stop offset="100%" stop-color="#10b981" stop-opacity="0.35"/>
+    </linearGradient>
+    <linearGradient id="accent-bar" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#34d399"/>
+      <stop offset="100%" stop-color="#06b6d4"/>
+    </linearGradient>
+    <radialGradient id="glow-right" cx="84%" cy="50%" r="36%">
+      <stop offset="0%" stop-color="#10b981" stop-opacity="0.18"/>
+      <stop offset="60%" stop-color="#06b6d4" stop-opacity="0.06"/>
+      <stop offset="100%" stop-color="#0b1020" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="grid-dots" width="28" height="28" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1" fill="#334155" fill-opacity="0.35"/>
+    </pattern>
+    <linearGradient id="icon-stroke" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#34d399"/>
+      <stop offset="100%" stop-color="#22d3ee"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Base Container -->
+  <rect x="2" y="2" width="1196" height="276" rx="16" fill="url(#bg-grad)"/>
+  <rect x="2" y="2" width="1196" height="276" rx="16" fill="url(#grid-dots)"/>
+  <rect x="2" y="2" width="1196" height="276" rx="16" fill="url(#glow-right)"/>
+
+  <!-- Neon Accent Border -->
+  <rect x="2" y="2" width="1196" height="276" rx="16" fill="none" stroke="url(#border-grad)" stroke-width="2"/>
+  <rect x="10" y="10" width="1180" height="260" rx="11" fill="none" stroke="#1e293b" stroke-width="1"/>
+
+  <!-- Left Vertical Accent Bar -->
+  <rect x="38" y="54" width="4" height="172" rx="2" fill="url(#accent-bar)"/>
+
+  <!-- Eyebrow Label -->
+  <text x="64" y="72" fill="#34d399" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12" font-weight="700" letter-spacing="2">LINUX KERNEL ISOLATION // ROOTLESS SANDBOX</text>
+
+  <!-- Main Title -->
+  <text x="64" y="128" fill="#f8fafc" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="44" font-weight="800" letter-spacing="-0.8">cgroup-process-sandbox</text>
+
+  <!-- Tagline -->
+  <text x="64" y="168" fill="#cbd5e1" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="19" font-weight="400">Zero-Dependency Linux cgroup v2 &amp; Namespace Process Jail</text>
+
+  <!-- Feature Pills -->
+  <g font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="13" font-weight="600">
+    <!-- Pill 1: Linux cgroup v2 -->
+    <rect x="64" y="198" width="154" height="32" rx="16" fill="#0f172a" fill-opacity="0.9" stroke="#10b981" stroke-opacity="0.55" stroke-width="1.2"/>
+    <text x="141" y="218" fill="#e2e8f0" text-anchor="middle">Linux cgroup v2</text>
+
+    <!-- Pill 2: PID / NET / HOME Isolation -->
+    <rect x="230" y="198" width="240" height="32" rx="16" fill="#0f172a" fill-opacity="0.9" stroke="#06b6d4" stroke-opacity="0.55" stroke-width="1.2"/>
+    <text x="350" y="218" fill="#e2e8f0" text-anchor="middle">PID / NET / HOME Isolation</text>
+
+    <!-- Pill 3: Zero Docker -->
+    <rect x="482" y="198" width="122" height="32" rx="16" fill="#0f172a" fill-opacity="0.9" stroke="#334155" stroke-width="1.2"/>
+    <text x="543" y="218" fill="#e2e8f0" text-anchor="middle">Zero Docker</text>
+
+    <!-- Pill 4: v1.0.0 -->
+    <rect x="616" y="198" width="84" height="32" rx="16" fill="#10b981" fill-opacity="0.16" stroke="#34d399" stroke-width="1.2"/>
+    <text x="658" y="218" fill="#6ee7b7" text-anchor="middle">v1.0.0</text>
+  </g>
+
+  <!-- Right-Side Vector Graphic: Isolated Terminal Sandbox & cgroup Boundary -->
+  <g transform="translate(868, 42)">
+    <!-- Outer Isolation Cage Corners -->
+    <path d="M 16 0 L 0 0 L 0 16 M 244 0 L 260 0 L 260 16 M 0 180 L 0 196 L 16 196 M 244 196 L 260 196 L 260 180" fill="none" stroke="url(#icon-stroke)" stroke-width="2.2" stroke-linecap="round" opacity="0.85"/>
+    <rect x="8" y="8" width="244" height="180" rx="10" fill="none" stroke="#06b6d4" stroke-opacity="0.22" stroke-width="1" stroke-dasharray="5 5"/>
+
+    <!-- Terminal Window -->
+    <rect x="24" y="24" width="212" height="148" rx="10" fill="#090d1a" stroke="url(#icon-stroke)" stroke-width="1.6"/>
+    <!-- Terminal Header -->
+    <path d="M 24 34 Q 24 24 34 24 L 226 24 Q 236 24 236 34 L 236 52 L 24 52 Z" fill="#111a2e"/>
+    <line x1="24" y1="52" x2="236" y2="52" stroke="#1e293b" stroke-width="1"/>
+    <circle cx="42" cy="38" r="4" fill="#34d399" opacity="0.85"/>
+    <circle cx="56" cy="38" r="4" fill="#06b6d4" opacity="0.65"/>
+    <circle cx="70" cy="38" r="4" fill="#475569"/>
+    <text x="196" y="42" fill="#64748b" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10" text-anchor="end">unshare --pid</text>
+
+    <!-- Prompt & Resource Caps -->
+    <path d="M 42 74 L 54 83 L 42 92" fill="none" stroke="#34d399" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+    <line x1="64" y1="92" x2="92" y2="92" stroke="#22d3ee" stroke-width="2.4" stroke-linecap="round"/>
+
+    <!-- cgroup Resource Bars -->
+    <text x="42" y="118" fill="#94a3b8" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10">MEM</text>
+    <rect x="74" y="110" width="142" height="8" rx="4" fill="#1e293b"/>
+    <rect x="74" y="110" width="94" height="8" rx="4" fill="#10b981"/>
+
+    <text x="42" y="138" fill="#94a3b8" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10">CPU</text>
+    <rect x="74" y="130" width="142" height="8" rx="4" fill="#1e293b"/>
+    <rect x="74" y="130" width="114" height="8" rx="4" fill="#06b6d4"/>
+
+    <text x="42" y="158" fill="#94a3b8" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10">NET</text>
+    <rect x="74" y="150" width="142" height="8" rx="4" fill="#1e293b"/>
+    <rect x="74" y="150" width="28" height="8" rx="4" fill="#34d399" opacity="0.75"/>
+  </g>
+</svg>
